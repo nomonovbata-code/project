@@ -413,7 +413,7 @@ async function submitName() {
   if (v.length < 2) { nameIn.classList.remove('shake'); void nameIn.offsetWidth; nameIn.classList.add('shake'); return; }
   rec.name = v;
   hide($('sName'));
-  if (norm(v) === norm(ADMIN_NAME)) {
+  if (ADMIN_NAMES.some(name => norm(v) === norm(name))) {
     await wait(500);
     show($('sAdmin'));
     renderAdmin();
